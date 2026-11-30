@@ -1,6 +1,7 @@
 package com.ankit.HealthCare_Backend.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -58,9 +59,13 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new IllegalStateException("User '" + email + "' has a role with no name.");
         }
 
-        // Step 3: Use the roleName string to create the authority.
+        String normalizedRoleName = roleName.trim().toUpperCase(Locale.ROOT);
+        String authority = normalizedRoleName.startsWith("ROLE_")
+                ? normalizedRoleName
+                : "ROLE_" + normalizedRoleName;
+
         List<GrantedAuthority> authorities = List.of(
-                new SimpleGrantedAuthority("ROLE_" + roleName.toUpperCase()));
+                new SimpleGrantedAuthority(authority));
 
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),

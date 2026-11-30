@@ -1,0 +1,111 @@
+{
+  "planHash": "28aaa34c734646dc18b8e86802f2e8f0fb808fa6584cbaa7d4e2b1c01c2eb34e",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-24T07:26:29.3804716Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 110903,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E vite-project@0.0.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v7.1.12 \u001B[32mbuilding for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[32m\u2713\u001B[39m 2189 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                    \u001B[39m\u001B[1m\u001B[2m    0.52 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.32 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/OnlyLogo-SWKzNCAY.png  \u001B[39m\u001B[1m\u001B[2m   67.79 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/OnlyLogo-CKJAzXel.svg  \u001B[39m\u001B[1m\u001B[2m   69.36 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:  26.51 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/founder-CkGANYUZ.jpg   \u001B[39m\u001B[1m\u001B[2m  127.41 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/BG4-vHsqYxRy.jpg       \u001B[39m\u001B[1m\u001B[2m  130.60 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/Cartoon1-CNNWkXEe.png  \u001B[39m\u001B[1m\u001B[2m  207.44 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/m1-DhRccQBQ.jpg        \u001B[39m\u001B[1m\u001B[2m1,053.78 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/Cartoon2-p8_8f3VG.jpg  \u001B[39m\u001B[1m\u001B[2m3,617.03 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[35massets/index-DAxX4X15.css     \u001B[39m\u001B[1m\u001B[2m   20.25 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   5.85 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/index-Byka7NuW.js      \u001B[39m\u001B[1m\u001B[33m  657.51 kB\u001B[39m\u001B[22m\u001B[2m \u2502 gzip: 200.63 kB\u001B[22m\r\n\u001B[33m\r\n(!) Some chunks are larger than 500 kB after minification. Consider:\r\n- Using dynamic import() to code-split the application\r\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\r\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001B[39m\r\n\u001B[32m\u2713 built in 11.64s\u001B[39m\r\n",
+        "durationMs": 13490
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E vite-project@0.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n\u001B[1m\u001B[46m RUN \u001B[49m\u001B[22m \u001B[36mv3.2.7 \u001B[39m\u001B[90mC:/Users/heama/OneDrive/Desktop/In-progress/Health-Care\u001B[39m\r\n\r\n \u001B[32m\u2713\u001B[39m src/Services/AuthService.test.js \u001B[2m(\u001B[22m\u001B[2m4 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 9\u001B[2mms\u001B[22m\u001B[39m\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m1 passed\u001B[39m\u001B[22m\u001B[90m (1)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m4 passed\u001B[39m\u001B[22m\u001B[90m (4)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 12:56:24\r\n\u001B[2m   Duration \u001B[22m 1.38s\u001B[2m (transform 75ms, setup 0ms, collect 450ms, tests 9ms, environment 0ms, prepare 239ms)\u001B[22m\r\n\r\n",
+        "durationMs": 5166,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 4,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "frontend-home-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/Health-Care/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/Health-Care/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\r\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/Health-Care/vite.svg\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\r\n    \u003Ctitle\u003EHealth Care Copilot\u003C/title\u003E\r\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\n    \u003Cscript type=\u0022module\u0022 src=\u0022/Health-Care/src/main.jsx\u0022\u003E\u003C/script\u003E\r\n  \u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\n\r\n\u003E vite-project@0.0.0 dev\r\n\u003E vite --host 127.0.0.1\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v7.1.12\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m593\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5173\u001B[22m/Health-Care/\u001B[39m\r\n",
+        "durationMs": 2157
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\heama\\OneDrive\\Desktop\\In-progress\\Health-Care",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "frontend-builds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\heama\\OneDrive\\Desktop\\In-progress\\Health-Care",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\heama\\OneDrive\\Desktop\\In-progress\\Health-Care",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "frontend-home-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1"
+        ],
+        "cwd": "C:\\Users\\heama\\OneDrive\\Desktop\\In-progress\\Health-Care",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

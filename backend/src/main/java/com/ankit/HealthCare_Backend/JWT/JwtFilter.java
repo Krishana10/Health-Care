@@ -5,11 +5,14 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import io.jsonwebtoken.JwtException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -48,23 +51,34 @@ public class JwtFilter extends OncePerRequestFilter {
         // Cuts off the "Bearer " part and keeps only the actual token.
         final String jwt = authHeader.substring(7);
 
-        // Uses the JwtService to read the sub claim (username/email) from the token.
-        final String userEmail = jwtService.extractUsername(jwt);
-
-        // Two checks before authenticating
-        // Is there a username inside the token?
-        // Has Spring Security already authenticated this request? (avoid duplicate work)
-        if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            // Loads full user info (password hash, roles, authorities) from DB by email/username.
-            UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail);
-            if (jwtService.isTokenValid(jwt, userDetails)) {
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        userDetails, null, userDetails.getAuthorities());
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+        try {
+            final String userEmail = jwtService.extractUsername(jwt);
+            if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail);
+                if (jwtService.isTokenValid(jwt, userDetails)) {
+                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                            userDetails, null, userDetails.getAuthorities());
+                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                } else {
+                    sendInvalidToken(response);
+                    return;
+                }
             }
+        } catch (JwtException | IllegalArgumentException | UsernameNotFoundException exception) {
+            SecurityContextHolder.clearContext();
+            sendInvalidToken(response);
+            return;
         }
         
         filterChain.doFilter(request, response);
+    }
+
+    private void sendInvalidToken(HttpServletResponse response) throws IOException {
+        // The frontend uses this explicit signal to distinguish a bad JWT from
+        // an unrelated endpoint failure. Do not log out a valid local session
+        // simply because one optional dashboard feature is unavailable.
+        response.setHeader("X-Auth-Error", "invalid_token");
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
     }
 }

@@ -19,6 +19,7 @@ import com.ankit.HealthCare_Backend.Repository.UserRepository;
 
 import jakarta.transaction.Transactional;
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.UUID;
 
 @Service
@@ -39,8 +40,7 @@ public class AuthServicesImpl implements AuthService {
     @Override
     @Transactional
     public UserResponseDTO registerUser(RegisterRequestDTO registerRequest) {
-        Role userRole = roleRepo.findById(registerRequest.getRoleId())
-                .orElseThrow(() -> new RuntimeException("Error: Role is not found."));
+        Role userRole = resolveRegistrationRole(registerRequest);
 
         // Part 1: Create the User record
         User newUser = new User();
@@ -92,6 +92,25 @@ public class AuthServicesImpl implements AuthService {
 
         // ✅ This is the final, guaranteed return statement
         return response;
+    }
+
+    private Role resolveRegistrationRole(RegisterRequestDTO request) {
+        Role role;
+        if (request.getRoleName() != null && !request.getRoleName().isBlank()) {
+            String normalizedRole = request.getRoleName().trim().toUpperCase(Locale.ROOT);
+            role = roleRepo.findFirstByNameIgnoreCaseOrderByIdAsc(normalizedRole)
+                    .orElseThrow(() -> new RuntimeException("Error: Role is not found."));
+        } else if (request.getRoleId() != null) {
+            role = roleRepo.findById(request.getRoleId())
+                    .orElseThrow(() -> new RuntimeException("Error: Role is not found."));
+        } else {
+            throw new RuntimeException("Error: A patient or doctor role is required.");
+        }
+
+        if (!"PATIENT".equalsIgnoreCase(role.getName()) && !"DOCTOR".equalsIgnoreCase(role.getName())) {
+            throw new RuntimeException("Error: Only patient and doctor accounts can be registered here.");
+        }
+        return role;
     }
 
     @Override

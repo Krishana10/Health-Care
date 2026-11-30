@@ -10,6 +10,9 @@ public class RegisterRequestDTO {
     
     private String email;
     private String password;
+    // Preferred for new clients. Database IDs are not stable between installs.
+    private String roleName;
+    // Kept temporarily so existing clients that send roleId continue to work.
     private Long roleId;
     // New fields for Doctor/Patient profiles
     private String firstName;

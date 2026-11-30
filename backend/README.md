@@ -127,5 +127,15 @@ For security and flexibility, sensitive data and environment-specific settings s
 | **DB_URL**            | The JDBC URL for your database connection.    | `jdbc:postgresql://localhost:5432/healthcaredb`             |
 | **DB_USERNAME**       | The username for your database.               | `My SQL`                                                    |
 | **DB_PASSWORD**       | The password for your database.               | `your_password`                                             |
-| **JWT_SECRET**        | A long, random string used to sign JWTs.      | `a-very-long-and-secure-random-secret-key-123`              |
+| **APP_JWT_SECRET**    | Base64-encoded 256-bit random key used to sign JWTs. | Set in the process environment; do not commit it. |
 | **JWT_EXPIRATION_MS** | The expiration time for JWTs in milliseconds. | `86400000` (24 hours)                                       |
+
+`APP_JWT_SECRET` must be available to the backend process. Generate a key locally and start the application in the same PowerShell session:
+
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$env:APP_JWT_SECRET = [Convert]::ToBase64String($bytes)
+mvn spring-boot:run
+```

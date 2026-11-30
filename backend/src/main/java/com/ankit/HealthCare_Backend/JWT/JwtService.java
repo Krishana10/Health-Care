@@ -66,9 +66,10 @@ public class JwtService {
         return claimsResolver.apply(claims);
     }
 
-    // Decodes your base64 SECRET_KEY into raw bytes.
+    // Accepts standard Base64 and Base64URL secret values.
     private Key getSignInKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
+        boolean urlSafe = SECRET_KEY.indexOf('-') >= 0 || SECRET_KEY.indexOf('_') >= 0;
+        byte[] keyBytes = (urlSafe ? Decoders.BASE64URL : Decoders.BASE64).decode(SECRET_KEY);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 }
